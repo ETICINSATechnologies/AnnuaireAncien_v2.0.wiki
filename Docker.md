@@ -49,6 +49,7 @@ The `-t` is used to tagged the build and facilitates its identification.
 Type the following and get the id of the image with the tag `annuaire-dev`.
 ```console
 $ docker images
+$ docker run -it -p 3000:3000 -v $(pwd)/src:/app/src [image_id]
 ```
 
 ## Deployment
