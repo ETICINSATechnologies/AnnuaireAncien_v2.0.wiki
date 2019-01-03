@@ -41,12 +41,12 @@ EXPOSE 3000
 ### Build docker image
 You need to be in the app's directory to execute the following command (this can take a while).
 ```console
-$ docker build ./ -t annuaire
+$ docker build ./ -t annuaire-dev
 ```
 The `-t` is used to tagged the build and facilitates its identification.
 
 ### Start the container
-Type the following and get the id of the correct image
+Type the following and get the id of the image with the tag `annuaire-dev`.
 ```console
 $ docker images
 ```
@@ -54,6 +54,11 @@ $ docker images
 ## Deployment
 
 ### Build docker image
+```console
+$ docker build ./ --build-arg app_env=production
+```
 
-### Start the deployment
+### Start the container
+```console
+$ docker run -i -t -p 3000:3000 [image_id]
 
