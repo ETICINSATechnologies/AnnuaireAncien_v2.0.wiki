@@ -9,57 +9,42 @@ You need to have docker installed on your computer :
 - **Linux** You can follow this [tutorial](https://docs.docker.com/install/linux/docker-ce/ubuntu).
 When it's down, on windows you have to execute Docker toolbox.
 
-## Dockerfile
+## Development
+
+### Dockerfile
 ```Dockerfile
-FROM node
+FROM node:alpine
 
 ENV NPM_CONFIG_LOGLEVEL warn
-ARG app_env
-ENV APP_ENV $app_env
 
-RUN mkdir -p /src/app
-WORKDIR /src/app
-COPY . ./
+RUN mkdir -p /usr/src/app
+WORKDIR /usr/src/app
+
+COPY package.json /usr/src/app/
 
 RUN npm install
 
-CMD if [${APP_ENV} = production]; \
-    then \
-    npm install -g http-server &&  \
-    npm run build &&  \
-    cd build &&  \
-    hs -p 3000; \
-    else \
-    npm run start; \
-    fi
+ADD src/ /usr/src/app/src
+ADD public /usr/src/app/public
+
+CMD ["npm", "start"]
 
 EXPOSE 3000
 ```
-
-## Development
 
 ### Build docker image
 You need to be in the app's directory to execute the following command (this can take a while).
 ```console
 $ docker build ./ -t annuaire-dev
 ```
-The `-t` is used to tagged the build and facilitates its identification.
+The `-t` option is used to tagged the build and facilitates its identification.
 
 ### Start the container
-Type the following and get the id of the image with the tag `annuaire-dev`.
+Type the following to launch the container.
 ```console
-$ docker images
-$ docker run -it -p 3000:3000 -v $(pwd)/src:/app/src [image_id]
+$ docker run -it -p 3000:3000 -v $(pwd)/src:/app/src annuaire-dev
 ```
+The `-v` option is used to create a share folder between the src folders of your computer and of the container in order to recompile the project when this folder is modified.
 
-## Deployment
 
-### Build docker image
-```console
-$ docker build ./ --build-arg app_env=production
-```
-
-### Start the container
-```console
-$ docker run -i -t -p 3000:3000 [image_id]
 
