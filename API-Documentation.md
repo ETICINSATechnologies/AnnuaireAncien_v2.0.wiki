@@ -1,5 +1,5 @@
 FORMAT: 1A
-HOST: http://annuaire-anciens/api
+HOST: annuaire-anciens/api
 
 # Annuaire Des Anciens API
 
