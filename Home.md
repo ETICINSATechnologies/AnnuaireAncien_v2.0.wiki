@@ -4,9 +4,8 @@ Welcome to the AnnuaireAncien_v2.0 wiki!
 
 ## API Description
 
-The API Description was made using [API Blueprint](https://apiblueprint.org/) language, the code source can be found [[here|API Documentation]].
-
-To generate an HTML version of the documentation, you can use several tools like [aglio](https://github.com/danielgtaylor/aglio) or [apiary](https://apiary.io/).
+The API Description was made using [API Blueprint](https://apiblueprint.org/) language.
+You can access the documentation by following [this link](http://htmlpreview.github.io/?https://github.com/ETICINSATechnologies/AnnuaireAncien_v2.0/blob/doc/doc/API.html).
 
 # Development
 
