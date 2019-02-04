@@ -17,13 +17,15 @@ Do not type it directly in your terminal!
 To be used, git must be installed on your machine, it's already the case if you use have a UNIX os like Linux or Mac.
 For the windows user, you need to install [it](https://gitforwindows.org/).
 
-The following commands can be executed in the default in the default terminal for UNIX and for Windows you can use `git bash` which is more efficient than the Windows command line for executing git command.
+The following commands can be executed in the default terminal for UNIX and for Windows you can use `git bash` which is more efficient than the Windows command line for executing git command.
 
 ## Create or clone a repository
 
 **`git clone $repository_name`**
 
-If you are working on an existing repository or if you have create a new one on github, you can use this command to create a copy (or clone) of the repository locally:
+If you are working on an existing repository or if you have create a new one on github, you can use this command to create a copy (or clone) of the repository locally. You can find your repository name on the home page of Github, you can see a *clone or download* button, your repository name is the https url. 
+
+**You have the option of copy the ssh url, you can find more information about this down [below](#advanced)**
 
 If you want to clone this repository for instance type in your terminal:
 ```
@@ -88,7 +90,7 @@ If you need to change your branch, and do not want to loose all your changes and
 
 **Warning!** If you use the `stash` command more than once, it acts like a FILO structure ! You cannot pop more than once the same state.
 
-### Create a new feature
+### Create a new feature branch
 
 When a developer wants to develop a new feature, he needs to create a new branch for this feature. This branch needs to be forked from the `develop` branch to minimize conflicts when merging these two branches later.
 
@@ -97,3 +99,51 @@ Firstly, be sure to be in the `develop` branch, use `git status` to be sure and 
 **`git pull`**
 
 This command will update your local repository from the remote one.
+
+Now, you can create your new branch :
+```
+git checkout -b feature/$featureName
+```
+
+### It's time to code! At least!
+
+When you have made changes in the code and you think it is the great moment to make a backup, you then need to add the files you want to save then make a commit.
+
+**`git add $filename`**
+
+This command add `$filename` file to the files that will be commited. You can directly the content of a directory, or replace `$filename` by a `.` that will add everything, or if you want to only some category of files (like the js files), you can replace it by `*.js`.
+
+**Note** You can create a `.gitignore` file in the root directory if you do not want to commit certain category of file. For instance, in this project, we do not want neither to commit `.idea` directory, `node_modules`, nor git files.
+You just have to add inside it the name of the files you do not want to commit:
+```
+.idea
+.git
+.gitignore
+node_modules
+```
+
+**`git commit [-m $commitName]`**
+
+When you have added all the files you wanted to commit, you can then make a commit. I recommend to use this command with the `-m` option because you can directly set the commit name. Otherwise it will open the `vi` editor, which is quite difficult to master.
+
+**`git push`**
+
+You can then upload your commit to the remote repository by using this command. Be warned that it will fail if your repository isn't up-to-date with the remote. You then need to make a `git pull`, but it can create conflicts if you made changes on already modified files. If you are in this case, you will need to resolve this conflicts and then commit them before being able to push.
+
+### Pull Request (PR)
+
+For now, your code is only on your branch, but when you have at least developed and tested your feature and everything works perfectly, this is the moment to merge your code to the `develop`.
+
+This process can be done directly on github: go to the home page of the project, click on the `new pull request` button, then choose the `develop` branch as the base and your branch as compare, give a name - and eventually a comment, to the PR can make then click on the `create pull request` button. 
+
+The continous integration tool (like travis) will then run all the tests. If any of then fail, the PR cannot be merged. You need to correct your code in order to pass all the tests. Just modify you code and commit the changes, you do not have to make a new PR, the new commit will be automatically added to the PR.
+
+A reviewer needs to review your PR and approve it before it can be merged. It can also required some changes.
+
+When all tests have passed and the PR is approved, it can finally be merged.
+
+# Advanced
+
+## SSH
+
+If you do not want to always login when you push some code to the remote repository you can use an SSH key. You can follow the [[github tutorial|https://help.github.com/articles/connecting-to-github-with-ssh/]] to generate one and associate it to your github profile.
