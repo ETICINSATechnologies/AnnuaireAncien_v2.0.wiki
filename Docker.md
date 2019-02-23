@@ -45,7 +45,7 @@ $ docker build ./ -f Dockerfile-dev -t annuaire-dev
 **Warning** The shared folder will not work with this config on windows because we use a virtual machine to run the docker commands. We then need to execute some more commands:
 ```console
 $ docker-machine create -d virtualbox annuaire
-$ eval $(docker-machine env sample)
+$ eval $(docker-machine env annuaire)
 ```
 
 Type the following to launch the container.
