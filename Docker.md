@@ -94,5 +94,5 @@ $ docker build ./ -f Dockerfile-prod -t annuaire-prod
 ### Start the container
 Type the following to launch the container.
 ```
-$ docker run -it -p 80:80
+$ docker run -it -p 80:80 annuaire-prod
 ```
