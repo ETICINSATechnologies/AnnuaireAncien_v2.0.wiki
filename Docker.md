@@ -50,7 +50,7 @@ $ eval $(docker-machine env annuaire)
 
 Type the following to launch the container.
 ```
-$ docker run -it -v ${PWD}:/usr/src/app -p 3000:3000 -e CHOKIDAR_USEPOLLING=true
+$ docker run -it -v ${PWD}:/usr/src/app -p 3000:3000 -e CHOKIDAR_USEPOLLING=true annuaire-dev
 ```
 - The `-v` option is used to create a share folder between the src folders of your computer and of the container in order to recompile the project when this folder is modified.
 - The `-p` option is used to define the ports of the machine and of the container on which the app will be available.
